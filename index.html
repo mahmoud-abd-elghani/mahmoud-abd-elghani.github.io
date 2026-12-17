@@ -83,7 +83,7 @@ footer{background:var(--navy);color:#C9D4E0;text-align:center;padding:28px 20px;
     <div class="dl"><a class="btn g" href="files/Mahmoud_Abd_El-Ghani_Portfolio.pdf" download>Download portfolio (PDF, 30 MB)</a><a class="btn g" href="files/Mahmoud_Abd_El-Ghani_CV.pdf" download>Download CV (PDF)</a></div>
     <p class="hint">Tip: tap any page to open it full screen and zoom in.</p>
   </div>
-  <img id="cover" src="p/01.webp" alt="Portfolio cover">
+  <img id="cover" src="p/m01.webp" srcset="p/m01.webp 1400w, p/01.webp 2482w" sizes="(max-width:800px) 100vw, 60vw" alt="Portfolio cover" width="2482" height="1755">
 </div></div>
 <main id="main"></main>
 <footer><a href="https://www.linkedin.com/in/mahmoud-abd-el-ghani-2a064a233">LinkedIn</a> · <a href="files/Mahmoud_Abd_El-Ghani_CV.pdf">CV</a> · <a href="files/Mahmoud_Abd_El-Ghani_Portfolio.pdf">Portfolio PDF</a><br>Mahmoud Abd El-Ghani · Structural Shop Drawing &amp; BIM Portfolio · Client, consultant and contractor identities on the drawings are withheld for confidentiality.</footer>
@@ -99,8 +99,9 @@ const S=[
  ['work-samples','Work samples','Shop drawing samples by structural element. Open any sheet to zoom into the details.',[8]],
 ];
 const C=[['Columns',9,12],['Cores',13,16],['Framing plans',17,27],['Pedestals',28,30],['Ramps',31,34],['RC foundations',35,42],['Stairs',43,46],['Tanks',47,49],['Water features',50,52]];
-const pg=(n,lazy=true)=>`<button class="pg" data-n="${n}" aria-label="Open page ${n}"><img src="p/t${pad(n)}.webp" data-full="p/${pad(n)}.webp" alt="Portfolio page ${n}" ${lazy?'loading="lazy"':''} width="2482" height="1754"></button>`;
-const full=n=>`<button class="pg" data-n="${n}" aria-label="Open page ${n}"><img src="p/${pad(n)}.webp" alt="Portfolio page ${n}" loading="lazy" width="2482" height="1754"></button>`;
+const ss=n=>`srcset="p/t${pad(n)}.webp 496w, p/m${pad(n)}.webp 1400w, p/${pad(n)}.webp 2482w"`;
+const pg=(n,lazy=true)=>`<button class="pg" data-n="${n}" aria-label="Open page ${n}"><img src="p/m${pad(n)}.webp" ${ss(n)} sizes="(max-width:700px) 100vw, (max-width:1400px) 50vw, 450px" alt="Portfolio page ${n}" ${lazy?'loading="lazy"':''} decoding="async" width="2482" height="1755"></button>`;
+const full=n=>`<button class="pg" data-n="${n}" aria-label="Open page ${n}"><img src="p/m${pad(n)}.webp" srcset="p/m${pad(n)}.webp 1400w, p/${pad(n)}.webp 2482w" sizes="(max-width:1400px) 100vw, 1360px" alt="Portfolio page ${n}" loading="lazy" decoding="async" width="2482" height="1755"></button>`;
 const K=[['Nov 2026','BIM Diploma','120-hour programme','Niqat, Autodesk Learning Partner'],['Course','Structural BIM Track','Revit structural modelling and documentation','Kaitech'],['Workshop','Revit Coordinates Workshop','Shared coordinates and model positioning','Kaitech'],['Course','Cost Estimation','Quantities and cost planning','HA Management'],['2015 – 2020','B.Sc. Civil Engineering','Very Good · graduation project Excellent','Benha Faculty of Engineering'],['Licence','Licensed Civil Engineer','Member, professional engineering syndicate','Egyptian Syndicate of Engineers']];
 const courses=`<div class="crs">${K.map(([y,n,d,o])=>`<div><span>${y}</span><h3>${n}</h3><p>${d}</p><b>${o}</b></div>`).join('')}</div>`;
 let h='';
@@ -115,6 +116,7 @@ C.forEach(([t,a,b],i)=>{
 });
 h+=`<section id="contact"><h2>Contact</h2><p class="sub">Get in touch about structural shop drawing and BIM coordination work.</p><div class="cta"><a class="btn" href="mailto:mahmoud.abd.el.ghani321@gmail.com">Email me</a><a class="btn g" href="https://www.linkedin.com/in/mahmoud-abd-el-ghani-2a064a233">LinkedIn</a><a class="btn g" href="files/Mahmoud_Abd_El-Ghani_CV.pdf" download>Download CV</a><a class="btn g" href="files/Mahmoud_Abd_El-Ghani_Portfolio.pdf" download>Portfolio PDF</a></div>${full(53)}</section>`;
 document.getElementById('main').innerHTML=h;
+document.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{if(im.dataset.r)return;im.dataset.r=1;setTimeout(()=>{const s=im.getAttribute('srcset');if(s)im.setAttribute('srcset',s.replace(/\.webp/g,'.webp?r=1'));im.src=im.getAttribute('src')+'?r=1'},800)}));
 document.getElementById('nav').innerHTML=[['profile','Profile'],['experience','Experience'],['projects','Projects'],['training','Courses'],['work-samples','Work samples'],['contact','Contact']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
 const lb=document.getElementById('lb'),big=document.getElementById('big'),vw=document.getElementById('vw'),cap=document.getElementById('cap');
 let cur=1;
