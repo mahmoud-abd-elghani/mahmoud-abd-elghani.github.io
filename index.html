@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahmoud Abd El-Ghani portfolio</title>
+<meta name="description" content="Portfolio of Mahmoud Abd El-Ghani, Senior Structural BIM Engineer and BIM Coordinator: structural shop drawings, bar bending schedules and Revit models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0B1F33;--acc:#D9822B;--bg:light-dark(#EEF1F5,#08131F);--ink:light-dark(#13202E,#E6ECF2);--mute:light-dark(#5B6878,#94A3B4);--card:light-dark(#fff,#0F2236);--line:light-dark(#D9DEE5,#1D3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid #1D3550}
+.bar{max-width:1400px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:24px}
+.bar b{font-weight:700;white-space:nowrap}.bar b span{color:var(--acc)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:6px;color:#C9D4E0}
+nav a:hover,nav a:focus-visible,nav a.on{background:#17324F;color:#fff;outline:none}
+.hero{background:var(--navy);color:#fff;padding:48px 20px 64px}
+.hero .in{max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:center}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{color:#C9D4E0;max-width:34em;margin:0 0 24px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 28px}
+.facts div{border-top:2px solid var(--acc);padding-top:10px;font-size:14px;color:#C9D4E0}
+.facts strong{display:block;font-size:30px;color:#fff;line-height:1.1}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:6px;margin-right:8px}
+.dl{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.dl .btn{margin:0;font-size:14px;padding:9px 14px}
+.btn.g{background:transparent;border:1px solid #3B5878}
+.hero img{width:100%;border-radius:6px;box-shadow:0 20px 60px #0008;cursor:zoom-in;display:block}
+main{max-width:1400px;margin:auto;padding:24px 20px 64px}
+section{padding-top:40px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.pg{background:var(--card);border-radius:6px;overflow:hidden;box-shadow:0 2px 14px #0B1F331a;margin:0 0 20px;cursor:zoom-in;display:block;width:100%;padding:0;border:0}
+.pg img{width:100%;display:block;aspect-ratio:420/297;height:auto}
+.pg:focus-visible{outline:3px solid var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.grid .pg{margin:0}
+.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 28px}
+.chap a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-weight:600;font-size:15px}
+.chap a span{display:block;color:var(--acc);font-size:13px;font-weight:500}
+.chap a:hover{border-color:var(--acc)}
+.crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:0 0 24px}.crs div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:6px;padding:18px}.crs span{color:var(--acc);font-size:13px;font-weight:600}.crs h3{font-size:19px;line-height:1.2;margin:6px 0}.crs p{margin:0 0 10px;color:var(--mute);font-size:15px}.crs b{font-size:14px;font-weight:600}
+footer{background:var(--navy);color:#C9D4E0;text-align:center;padding:28px 20px;font-size:14px}
+#lb{position:fixed;inset:0;background:#05101Bf2;z-index:10;display:none;flex-direction:column}
+#lb.open{display:flex}
+#lb .top{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#fff}
+#lb .top span{flex:1;font-size:14px;color:#C9D4E0}
+#lb button{background:#17324F;color:#fff;border:0;border-radius:6px;min-width:44px;height:44px;font:600 16px Inter,sans-serif;cursor:pointer;padding:0 12px}
+#lb button:focus-visible{outline:2px solid var(--acc)}
+#vw{flex:1;overflow:auto;display:grid;place-items:center}
+#vw img{display:block;width:min(100%,calc((100vh - 70px)*1.414));height:auto;cursor:zoom-in}
+#vw.z{place-items:start}
+#vw.z img{width:auto;max-width:none;cursor:zoom-out}
+@media(max-width:800px){.hero .in{grid-template-columns:minmax(0,1fr)}.bar b{display:none}.facts strong{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>Mahmoud Abd El-Ghani <span>·</span> Portfolio</b><nav id="nav"></nav></div></header>
+<div class="hero" id="top"><div class="in">
+  <div>
+    <h1>Structural shop drawings and BIM, ready for site.</h1>
+    <p>Senior Structural BIM Engineer and BIM Coordinator with six years on large projects in Saudi Arabia and Egypt. Fabrication-ready shop drawings, bar bending schedules and coordinated Revit models to LOD 500.</p>
+    <div class="facts"><div><strong>6</strong>years</div><div><strong>14</strong>major projects</div><div><strong>35</strong>sample sheets</div></div>
+    <a class="btn" href="#work-samples">View work samples</a><a class="btn g" href="#training">Courses</a>
+    <div class="dl"><a class="btn g" href="files/Mahmoud_Abd_El-Ghani_Portfolio.pdf" download>Download portfolio (PDF, 30 MB)</a><a class="btn g" href="files/Mahmoud_Abd_El-Ghani_CV.pdf" download>Download CV (PDF)</a><a class="btn g" href="files/Mahmoud_Abd_El-Ghani_Drawing_Appendix.pdf" download>All 102 drawings (PDF, 67 MB)</a></div>
+  </div>
+  <img id="cover" src="p/01.webp" alt="Portfolio cover">
+</div></div>
+<main id="main"></main>
+<footer><a href="https://www.linkedin.com/in/mahmoud-abd-el-ghani-2a064a233">LinkedIn</a> · <a href="files/Mahmoud_Abd_El-Ghani_CV.pdf">CV</a> · <a href="files/Mahmoud_Abd_El-Ghani_Portfolio.pdf">Portfolio PDF</a><br>Mahmoud Abd El-Ghani · Structural Shop Drawing &amp; BIM Portfolio · Client, consultant and contractor identities on the drawings are withheld for confidentiality.</footer>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Page viewer"><div class="top"><button id="pv" aria-label="Previous page">‹</button><button id="nx" aria-label="Next page">›</button><span id="cap"></span><button id="zm">Zoom</button><button id="cl" aria-label="Close">✕</button></div><div id="vw"><img id="big" alt=""></div></div>
+<script>
+{
+const N=53,pad=n=>String(n).padStart(2,'0');
+const S=[
+ ['profile','Profile','Who I am, what I do and how I work.',[2,3]],
+ ['experience','Experience','Six years across consultants and contractors.',[4]],
+ ['projects','Projects','Featured and further projects in Saudi Arabia and Egypt.',[5,6]],
+ ['training','Courses & certifications','Training I have completed, plus my degree and professional licence.',[7]],
+ ['work-samples','Work samples','Shop drawing samples by structural element. Open any sheet to zoom into the details.',[8]],
+];
+const C=[['Columns',9,12],['Cores',13,16],['Framing plans',17,27],['Pedestals',28,30],['Ramps',31,34],['RC foundations',35,42],['Stairs',43,46],['Tanks',47,49],['Water features',50,52]];
+const pg=(n,lazy=true)=>`<button class="pg" data-n="${n}" aria-label="Open page ${n}"><img src="p/t${pad(n)}.webp" data-full="p/${pad(n)}.webp" alt="Portfolio page ${n}" ${lazy?'loading="lazy"':''} width="2482" height="1754"></button>`;
+const full=n=>`<button class="pg" data-n="${n}" aria-label="Open page ${n}"><img src="p/${pad(n)}.webp" alt="Portfolio page ${n}" loading="lazy" width="2482" height="1754"></button>`;
+const K=[['Nov 2026','BIM Diploma','120-hour programme','Niqat, Autodesk Learning Partner'],['Course','Structural BIM Track','Revit structural modelling and documentation','Kaitech'],['Workshop','Revit Coordinates Workshop','Shared coordinates and model positioning','Kaitech'],['Course','Cost Estimation','Quantities and cost planning','HA Management'],['2015 – 2020','B.Sc. Civil Engineering','Very Good · graduation project Excellent','Benha Faculty of Engineering'],['Licence','Licensed Civil Engineer','Member, professional engineering syndicate','Egyptian Syndicate of Engineers']];
+const courses=`<div class="crs">${K.map(([y,n,d,o])=>`<div><span>${y}</span><h3>${n}</h3><p>${d}</p><b>${o}</b></div>`).join('')}</div>`;
+let h='';
+for(const [id,t,s,ps] of S){
+  h+=`<section id="${id}"><h2>${t}</h2><p class="sub">${s}</p>${id==='training'?courses:''}${ps.map(full).join('')}`;
+  if(id==='work-samples') h+=`<div class="chap">${C.map(([t,a,b],i)=>`<a href="#s${i+1}"><span>${pad(i+1)} · ${b-a} sheets</span>${t}</a>`).join('')}</div>`;
+  h+='</section>';
+}
+C.forEach(([t,a,b],i)=>{
+  const r=[];for(let n=a+1;n<=b;n++)r.push(n);
+  h+=`<section id="s${i+1}"><h2>${t}</h2><p class="sub">Element family ${i+1} of 9 · ${r.length} sheets</p>${full(a)}<div class="grid">${r.map(n=>pg(n)).join('')}</div></section>`;
+});
+h+=`<section id="contact">${full(53)}</section>`;
+document.getElementById('main').innerHTML=h;
+document.getElementById('nav').innerHTML=[['profile','Profile'],['experience','Experience'],['projects','Projects'],['training','Courses'],['work-samples','Work samples'],['contact','Contact']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+const lb=document.getElementById('lb'),big=document.getElementById('big'),vw=document.getElementById('vw'),cap=document.getElementById('cap');
+let cur=1;
+function label(n){const c=C.find(([,a,b])=>n>=a&&n<=b);return `Page ${n} of ${N}`+(c?` · ${c[0]}`:'')}
+function show(n){cur=Math.min(N,Math.max(1,n));big.src=`p/${pad(cur)}.webp`;big.alt=label(cur);cap.textContent=label(cur);vw.classList.remove('z');vw.scrollTo(0,0)}
+function open(n){show(n);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('cl').focus()}
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const b=e.target.closest('.pg');if(b)open(+b.dataset.n)});
+document.getElementById('cover').addEventListener('click',()=>open(1));
+document.getElementById('cl').onclick=close;
+document.getElementById('pv').onclick=()=>show(cur-1);
+document.getElementById('nx').onclick=()=>show(cur+1);
+function zoom(e){const z=!vw.classList.contains('z');const fx=e&&e.offsetX!=null?e.offsetX/big.clientWidth:.5,fy=e&&e.offsetY!=null?e.offsetY/big.clientHeight:.5;vw.classList.toggle('z',z);if(z){vw.scrollTo(fx*big.clientWidth-vw.clientWidth/2,fy*big.clientHeight-vw.clientHeight/2)}}
+document.getElementById('zm').onclick=()=>zoom();
+big.addEventListener('click',zoom);
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){const id=x.target.id.startsWith('s')&&x.target.id!=='s'?'work-samples':x.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
